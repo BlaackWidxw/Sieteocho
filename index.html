@@ -18,7 +18,8 @@ button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 12px
 button:disabled{opacity:.45}
 .q{background:var(--soft);color:var(--tx);min-width:40px}
 .on.q{background:var(--tx);color:var(--bg)}
-.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.chips button{min-height:52px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
 .card{display:flex;flex-direction:column;gap:4px}
 .card button{margin-top:auto}
