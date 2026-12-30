@@ -58,6 +58,7 @@ const dire = m => tg?.initData && tg.showAlert ? tg.showAlert(m) : alert(m);
 let categories = [], produits = [], livraison = 0, page = "menu", cat = "Tout", etat = "Chargement du menu…", envoi = false;
 let panier = lire("panier", {});
 const saisie = lire("saisie", {mode:"Livraison",heure:"",nom:"",tel:"",adresse:"",note:""});
+saisie.mode = "Livraison";
 const lignes = () => produits.filter(p => panier[p.id]);
 const sousTotal = () => lignes().reduce((s,p) => s + p.prix * panier[p.id], 0);
 
@@ -138,7 +139,6 @@ const vues = {
     if (!lignes().length) return "<h2>Panier</h2><p>Ton panier est vide. Choisis un produit dans le menu.</p>";
     return "<h2>Panier</h2>" + lignes().map(p => `<div class="row"><div><b>${esc(p.nom)}</b><small>${euro(p.prix*panier[p.id])}</small></div>
       <button class="q" data-moins="${esc(p.id)}">−</button>${panier[p.id]}<button class="q" data-add="${esc(p.id)}">+</button></div>`).join("") +
-      `<div class="chips" style="margin-top:14px">${["Livraison","Sur place"].map(m => `<button class="q ${saisie.mode===m?"on":""}" onclick="choisir('${m}')">${m}</button>`).join("")}</div>` +
       (frais() ? `<p>Livraison : ${euro(frais())}</p>` : "") + `<h2>Total : ${euro(sousTotal()+frais())}</h2>` +
       champ("nom","Nom") + champ("tel","Téléphone") +
       (saisie.mode === "Livraison" ? champ("adresse","Adresse de livraison","textarea") : "") +
@@ -146,13 +146,14 @@ const vues = {
       champ("note","Note (facultatif)") +
       `<button class="wide" onclick="commander()" ${envoi?"disabled":""}>${envoi?"Envoi…":"Commander"}</button>`;
   },
+  surplace: () => "<h2>Sur place</h2><p>SUR PLACE DISPONIBLE AUX :<br><b>1 RUE DE FLEURY MÉROGIS 91000</b></p>",
   infos: () => `<h2>Infos</h2><p>${INFOS}</p><button class="wide" onclick="ecrire()">Nous écrire</button>`
 };
 
 function affiche(){
   vue.innerHTML = vues[page]();
   const n = Object.values(panier).reduce((a,b) => a+b, 0);
-  nav.innerHTML = Object.keys(vues).map(k => `<button class="${k===page?"on":""}" onclick="aller('${k}')">${k[0].toUpperCase()+k.slice(1)}${k==="panier" && n ? " ("+n+")" : ""}</button>`).join("");
+  nav.innerHTML = Object.keys(vues).map(k => `<button class="${k===page?"on":""}" onclick="aller('${k}')">${k==="surplace" ? "Sur place" : k[0].toUpperCase()+k.slice(1)}${k==="panier" && n ? " ("+n+")" : ""}</button>`).join("");
 }
 vue.onclick = e => {
   const d = e.target.dataset;
