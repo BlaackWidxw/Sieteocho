@@ -54,7 +54,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0)
 const euro = n => Number(n).toFixed(2).replace(".", ",") + " €";
 const dire = m => tg?.initData && tg.showAlert ? tg.showAlert(m) : alert(m);
 
-let produits = [], livraison = 0, page = "menu", cat = "Tout", etat = "Chargement du menu…", envoi = false;
+let categories = [], produits = [], livraison = 0, page = "menu", cat = "Tout", etat = "Chargement du menu…", envoi = false;
 let panier = lire("panier", {});
 const saisie = lire("saisie", {mode:"Livraison",heure:"",nom:"",tel:"",adresse:"",note:""});
 const lignes = () => produits.filter(p => panier[p.id]);
@@ -71,7 +71,7 @@ async function charger(){
   try {
     if (API) {
       const j = await (await fetch(API)).json();
-      produits = j.produits; livraison = j.livraison;
+      categories = j.categories || []; produits = j.produits; livraison = j.livraison;
     } else produits = [
       {id:"1",nom:"Produit exemple",desc:"Mode démo",prix:10,categorie:"Menu",emoji:"🛍️"}
     ];
@@ -126,12 +126,12 @@ function saisir(k,v){ saisie[k] = v; garder("saisie", saisie); }
 const vues = {
   menu(){
     if (etat) return `<p>${etat}</p>`;
-    const cats = ["Tout", ...new Set(produits.map(p => p.categorie).filter(Boolean))];
+    const cats = ["Tout", ...(categories.length ? categories : new Set(produits.map(p => p.categorie)))];
     return `<div class="chips">${cats.map((c,i) => `<button class="q ${c===cat?"on":""}" data-i="${i}">${esc(c)}</button>`).join("")}</div>
     <div class="grid">${produits.filter(p => cat==="Tout" || p.categorie===cat).map(p => `
       <div class="card"><div class="pic">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.nom)}">` : esc(p.emoji)}</div>
       <b>${esc(p.nom)}</b><small>${esc(p.desc)}</small><span>${euro(p.prix)}</span>
-      <button data-add="${esc(p.id)}" >Ajouter</button></div>`).join("")}</div>`;
+      <button data-add="${esc(p.id)}" >Ajouter</button></div>`).join("") || "<p>Aucun produit dans cette catégorie pour le moment.</p>"}</div>`;
   },
   panier(){
     if (!lignes().length) return "<h2>Panier</h2><p>Ton panier est vide. Choisis un produit dans le menu.</p>";
