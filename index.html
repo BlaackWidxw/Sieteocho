@@ -170,8 +170,7 @@ const vues = {
     return `<div class="chips">${cats.map((c,i) => `<button class="q ${c===cat?"on":""}" data-i="${i}">${esc(c)}</button>`).join("")}</div>
     <div class="grid">${produits.filter(p => cat==="Tout" || p.categorie===cat).map(p => `
       <div class="card" data-voir="${esc(p.id)}"><div class="pic">${media(p)}</div>
-      <b>${esc(p.nom)}</b><small class="court">${esc(p.desc)}</small><span>${euro(p.prix)}</span>
-      <button data-add="${esc(p.id)}" >Ajouter</button></div>`).join("") || "<p>Aucun produit dans cette catégorie pour le moment.</p>"}</div>`;
+      <b>${esc(p.nom)}</b><small class="court">${esc(p.desc)}</small></div>`).join("") || "<p>Aucun produit dans cette catégorie pour le moment.</p>"}</div>`;
   },
   panier(){
     if (!lignes().length) return "<h2>Panier</h2><p>Ton panier est vide. Choisis un produit dans le menu.</p>";
