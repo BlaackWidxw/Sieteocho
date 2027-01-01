@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SERVICE CARRÉ</title>
+<title>Fraise Kiwi 78</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Kanit:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:var(--tg-theme-bg-color,#fff);--tx:var(--tg-theme-text-color,#17151f);--soft:var(--tg-theme-secondary-bg-color,#efecf8);--hint:var(--tg-theme-hint-color,#6d6980);--ac:#5b2be0;--pop:#d7ff4f}
 *{box-sizing:border-box}
@@ -35,45 +35,50 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);bor
 nav button{flex:1;background:none;color:var(--hint);border-radius:0;padding:14px 0;font-size:14px}
 nav button.on{color:var(--tx);box-shadow:inset 0 3px var(--ac)}
 
-/* ===== Design Miami 80 : change les couleurs ici ===== */
-:root{--bg:#1b0b33;--tx:#fff6fb;--soft:#2e1552;--hint:#c9b5e6;--ac:#ff3d9a;--pop:#3df5e0;color-scheme:dark}
-body{font-family:Kanit,-apple-system,Roboto,sans-serif}
-header{position:relative;overflow:hidden;text-align:center;padding:30px 60px 64px;background:linear-gradient(#3a1670,#c2338a 48%,#ff7a59 75%,#ffc15e)}
-header::before,header::after{content:"";position:absolute;bottom:0;width:90px;height:117px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130' fill='none' stroke='%231b0b33' stroke-linecap='round'%3E%3Cpath d='M42 130Q52 85 50 38' stroke-width='6'/%3E%3Cpath d='M50 38Q30 18 6 34M50 38Q70 16 95 32M50 38Q34 40 20 66M50 38Q70 40 80 66M50 38Q42 12 22 8M50 38Q60 10 82 8' stroke-width='7'/%3E%3C/svg%3E") no-repeat bottom/contain}
-header::before{left:-8px}
-header::after{right:-8px;transform:scaleX(-1)}
-h1{font:400 50px/1.05 Yellowtail,cursive;color:#fff;transform:rotate(-4deg);text-shadow:0 0 8px var(--ac),3px 3px 0 var(--ac),6px 6px 0 #1b0b33}
-header p{font-weight:600;text-shadow:0 1px 4px #1b0b33}
-h2{font-weight:800;font-style:italic;color:var(--pop)}
-button{border-radius:999px;font-weight:600;background:linear-gradient(90deg,#ff3d9a,#ff7a59)}
+/* ===== Design moderne : change les couleurs ici ===== */
+:root{--bg:#0b0405;--tx:#fff;--soft:#1f0d10;--hint:#b89a9d;--ac:#c1121f;--pop:#ff3b3b;--grad:linear-gradient(135deg,#ff2a2a,#6e050d);color-scheme:dark}
+body{font-family:Poppins,-apple-system,Roboto,sans-serif;font-size:15px}
+header{background:none;padding:26px 16px 4px;text-align:left}
+h1{font:700 30px/1.2 Poppins,-apple-system,sans-serif}
+header p{color:var(--hint)}
+h2{font-size:21px;font-weight:700}
+button{border-radius:12px;background:var(--grad);font-weight:600}
 button:active{transform:scale(.96)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
-.q{background:var(--soft);border:1px solid var(--ac)}
-.on.q{background:var(--pop);color:#1b0b33;border-color:var(--pop)}
-.chips button{border-radius:14px}
-.card{background:var(--soft);padding:7px 7px 10px;border-radius:16px;border:2px solid var(--ac);box-shadow:4px 4px 0 var(--pop);cursor:pointer}
-.pic{border-radius:10px;background:linear-gradient(#3a1670,#c2338a 60%,#ffc15e)}
-input,textarea{border-color:#6b3fa0;border-radius:12px;background:var(--soft)}
-.wide{font-size:18px}
-nav{background:var(--bg);border-top:2px solid var(--ac)}
-nav button{background:none;font-size:13px;white-space:nowrap;border-radius:0}
-nav button.on{color:var(--pop);box-shadow:inset 0 3px var(--pop)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.q{background:var(--soft);color:var(--hint)}
+.on.q{background:var(--grad);color:#fff}
+.chips button{font-size:14px}
+.grid{gap:14px 12px}
+.card{background:var(--soft);border-radius:14px;overflow:hidden;padding-bottom:10px;cursor:pointer}
+.card b,.card small{padding:0 10px}
+.card b{padding-top:4px}
+.court{margin:0 10px;padding:0!important}
+.pic{border-radius:14px;background:linear-gradient(160deg,#4a1218,#150608)}
+.card .pic{border-radius:0}
+input,textarea{border:1px solid transparent;border-radius:12px;background:var(--soft)}
+.wide{border-radius:14px}
+nav{background:#000;border-radius:22px 22px 0 0}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;font-size:11px;white-space:nowrap;padding:12px 0 10px}
+nav button.on{color:var(--pop);box-shadow:none}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* fond : bâtiments */
+body::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:0;bottom:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20300%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M0%20300V221h40V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M18%20231h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M6%20249h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M18%20267h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M30%20285h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M42%20300V225h48V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M48%20253h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M72%20253h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M72%20271h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M92%20300V136h47V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M110%20146h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M98%20164h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M110%20164h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M98%20236h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M122%20236h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M122%20272h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M141%20300V187h46V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M147%20197h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M171%20215h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M159%20269h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M171%20269h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M171%20287h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M189%20300V151h53V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M207%20233h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M195%20251h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M195%20287h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M207%20287h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M231%20287h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M244%20300V165h56V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M250%20175h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M274%20175h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M274%20193h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M250%20265h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M286%20265h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M262%20283h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M302%20300V162h41V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M308%20172h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M308%20190h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M320%20208h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M308%20244h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M320%20244h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M332%20262h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M308%20280h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M345%20300V152h34V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M363%20162h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M351%20234h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23000000%27%20d%3D%27M381%20300V216h57V300z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M411%20244h4v7h-4z%27/%3E%3Cpath%20fill%3D%27%23ff3b3b%27%20opacity%3D%27.55%27%20d%3D%27M423%20244h4v7h-4z%27/%3E%3C/svg%3E") bottom/100% 55% no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20300%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M0%20300V160h41V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M43%20300V154h37V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M82%20300V60h37V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M121%20300V94h36V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M159%20300V57h36V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M197%20300V180h49V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M248%20300V92h45V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M295%20300V159h55V300z%27/%3E%3Cpath%20fill%3D%27%232a070b%27%20d%3D%27M352%20300V150h56V300z%27/%3E%3C/svg%3E") bottom/100% 80% no-repeat,linear-gradient(#0b0405 20%,#4d0a10)}
 </style>
 </head>
 <body>
-<header><h1>SERVICE CARRÉ</h1><p id="salut">Bienvenue !</p></header>
+<header><h1>Fraise Kiwi 78</h1><p id="salut">Bienvenue !</p></header>
 <main id="vue"></main>
 <nav id="nav"></nav>
 <script>
 // ===== À MODIFIER =====
 const API = "https://patient-pond-1199.xxxsallahxxx.workers.dev";      // URL de ton Worker Cloudflare
 const VENDEUR = "paradoxale78";  // ton pseudo Telegram, sans @
-const BIENVENUE = "Bienvenue chez SERVICE CARRÉ ! Parcours le menu, choisis tes produits et commande en quelques clics.";
+const BIENVENUE = "Bienvenue chez Fraise Kiwi 78 ! Parcours le menu, choisis tes produits et commande en quelques clics.";
 const INFOS = "Écris ici tes horaires, ton adresse et tes zones de livraison.";
 // ======================
 const tg = window.Telegram?.WebApp;
 tg?.ready(); tg?.expand();
-try { tg?.setHeaderColor("#1b0b33"); tg?.setBackgroundColor("#1b0b33"); } catch(e) {}
+try { tg?.setHeaderColor("#0b0405"); tg?.setBackgroundColor("#0b0405"); } catch(e) {}
 const prenom = tg?.initDataUnsafe?.user?.first_name;
 if (prenom) salut.textContent = "Salut " + prenom + " !";
 
@@ -198,10 +203,18 @@ const vues = {
   infos: () => `<h2>Infos</h2><p>${INFOS}</p><button class="wide" onclick="ecrire()">Nous écrire</button>`
 };
 
+const ICONES = Object.fromEntries(Object.entries({
+  accueil: "M3 11l9-8 9 8M5 10v10h14V10",
+  menu: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  panier: "M5 8h14l-1 12H6zM9 8a3 3 0 016 0",
+  surplace: "M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11zM12 8v4M10 10h4",
+  infos: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7v.1"
+}).map(([k,d]) => [k, `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`]));
+
 function affiche(){
   vue.innerHTML = vues[page]();
   const n = Object.values(panier).reduce((a,b) => a+b, 0);
-  nav.innerHTML = Object.keys(vues).map(k => `<button class="${k===page?"on":""}" onclick="aller('${k}')">${k==="surplace" ? "Sur place" : k[0].toUpperCase()+k.slice(1)}${k==="panier" && n ? " ("+n+")" : ""}</button>`).join("");
+  nav.innerHTML = Object.keys(vues).map(k => `<button class="${k===page?"on":""}" onclick="aller('${k}')">${ICONES[k]}${k==="surplace" ? "Sur place" : k[0].toUpperCase()+k.slice(1)}${k==="panier" && n ? " ("+n+")" : ""}</button>`).join("");
 }
 vue.onclick = e => {
   const d = e.target.dataset;
@@ -218,4 +231,5 @@ affiche(); charger();
 </script>
 </body>
 </html>
+
 
