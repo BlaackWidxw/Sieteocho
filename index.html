@@ -108,6 +108,8 @@ async function charger(){
       const p = produits.find(x => x.id === id);
       if (!p) delete panier[id];
     }
+    // mélange une fois à chaque ouverture
+    melange = produits.map(p => [Math.random(), p]).sort((a,b) => a[0]-b[0]).map(x => x[1]);
     etat = "";
   } catch(e) { etat = "Le menu n'a pas chargé. Ferme puis rouvre la boutique."; }
   affiche();
@@ -156,7 +158,7 @@ const media = p => !p.image ? esc(p.emoji)
   : `<img src="${esc(p.image)}" alt="${esc(p.nom)}">`;
 
 let fiche = null;
-let qte = 1;
+let qte = 1, melange = [];
 const ajout = p => `<div class="row" style="justify-content:center;border:0">
   <button class="q" data-q="-1" aria-label="Moins">−</button><b style="min-width:40px;text-align:center;font-size:22px">${qte}</b>
   <button class="q" data-q="1" aria-label="Plus">+</button></div>
@@ -173,7 +175,7 @@ const vues = {
       <h2>${euro(f.prix)}</h2>${ajout(f)}`;
     const cats = ["Tout", ...(categories.length ? categories : new Set(produits.map(p => p.categorie)))];
     return `<div class="chips">${cats.map((c,i) => `<button class="q ${c===cat?"on":""}" data-i="${i}">${esc(c)}</button>`).join("")}</div>
-    <div class="grid">${produits.filter(p => cat==="Tout" || p.categorie===cat).map(p => `
+    <div class="grid">${(cat==="Tout" ? melange : produits.filter(p => p.categorie===cat)).map(p => `
       <div class="card" data-voir="${esc(p.id)}"><div class="pic">${media(p)}</div>
       <b>${esc(p.nom)}</b><small class="court">${esc(p.desc)}</small></div>`).join("") || "<p>Aucun produit dans cette catégorie pour le moment.</p>"}</div>`;
   },
@@ -212,4 +214,3 @@ affiche(); charger();
 </script>
 </body>
 </html>
-
